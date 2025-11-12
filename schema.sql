@@ -1,0 +1,9 @@
+-- schema.sql
+CREATE TABLE IF NOT EXISTS signals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    symbol TEXT NOT NULL,
+    signal TEXT CHECK(signal IN ('BUY', 'SELL')) NOT NULL,
+    price REAL NOT NULL,
+    time TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
